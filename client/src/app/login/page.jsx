@@ -6,14 +6,12 @@ import { useAuth } from '@/providers/AuthProvider';
 import { Button } from '@/components/ui';
 import { IconDroplet } from '@/components/ui/Icons';
 
-const DEMO = { email: 'ana@aquapure.ph', password: 'password123' };
-
 export default function LoginPage() {
   const { login, isAuthenticated, loading } = useAuth();
   const router = useRouter();
 
-  const [email, setEmail] = useState(DEMO.email);
-  const [password, setPassword] = useState(DEMO.password);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -52,16 +50,16 @@ export default function LoginPage() {
             {error && <div className="error-box">{error}</div>}
 
             <label className="field-label" htmlFor="email">
-              Email
+              Email / Username
             </label>
             <input
               id="email"
               className="input"
-              type="email"
+              type="text"
               autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@aquapure.ph"
+              placeholder="Enter your email or username"
               required
             />
 
@@ -90,12 +88,6 @@ export default function LoginPage() {
               </Button>
             </div>
           </form>
-
-          <div className="login-hint">
-            Demo account — <code>{DEMO.email}</code> / <code>{DEMO.password}</code>
-            <br />
-            Run <code>npm run seed</code> in <code>server/</code> first.
-          </div>
         </div>
       </div>
     </div>

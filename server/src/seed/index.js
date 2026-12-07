@@ -178,7 +178,7 @@ async function seedShift(employees) {
     startTime: start,
     endTime: end,
     operator: operator._id,
-    operatorName: 'Ana Cruz',
+    operatorName: operator.name,
     openingFloat: 2000,
     status: 'active',
   });
@@ -211,7 +211,7 @@ async function seedDatabase({ fresh = false, quiet = false } = {}) {
   }
 
   await seedUsers();
-  log(`Seeded ${data.users.length} users (password: "password123")`);
+  log(`Seeded ${data.users.length} users (password: "rRonalyn12345")`);
 
   const employees = await Employee.insertMany(data.employees);
   log(`Seeded ${employees.length} employees`);
@@ -252,13 +252,36 @@ async function seedIfEmpty() {
   if (!mongoose.connection.readyState) return false;
   logger.warn('Database is empty — loading the AquaPure demo data…');
   await seedDatabase({ quiet: true });
-  logger.success('Demo data loaded. Sign in with ana@aquapure.ph / password123');
+  logger.success('Demo data loaded. Sign in with RonalynGapasin21 / rRonalyn12345');
   return true;
+}
+
+/**
+ * Creates the initial admin user if it does not exist yet (dev/seed only).
+ * Never overwrites an existing user's password.
+ */
+async function ensureAdminUser() {
+  if (!mongoose.connection.readyState) return null;
+  const adminEmail = 'ronalyngapasin21';
+  let user = await User.findOne({ email: adminEmail });
+  if (!user) {
+    user = new User({
+      name: 'Ronalyn Gapasin',
+      email: 'RonalynGapasin21',
+      password: 'rRonalyn12345',
+      role: 'admin',
+      isActive: true,
+    });
+    await user.save();
+    logger.success('Admin user RonalynGapasin21 created successfully.');
+  }
+  return user;
 }
 
 module.exports = {
   seedDatabase,
   seedIfEmpty,
+  ensureAdminUser,
   hasData,
   clearAll,
   MODELS,

@@ -44,13 +44,17 @@ const bool = (def) => {
 /* ------------------------------------------------------------------ auth */
 const auth = {
   login: z.object({
-    email: z.string().email('Invalid email address'),
-    password: z.string().min(6, 'Password must be at least 6 characters'),
+    email: z.string().trim().min(1, 'Email / username is required').max(120),
+    password: z.string().min(6, 'Password must be at least 6 characters').max(128),
   }),
   register: z.object({
-    name: z.string().min(2).max(80),
-    email: z.string().email(),
-    password: z.string().min(6),
+    name: z.string().trim().min(2).max(80),
+    email: z.string().trim().email('Valid email address is required').max(120),
+    password: z
+      .string()
+      .min(8, 'Password must be at least 8 characters')
+      .max(128, 'Password must be at most 128 characters')
+      .regex(/^(?=.*[A-Za-z])(?=.*\d).+$/, 'Password must include at least one letter and one number'),
     role: z.enum([...EMPLOYEE_ROLES, 'manager']).default('clerk'),
   }),
 };

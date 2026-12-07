@@ -29,7 +29,7 @@ async function main() {
   await seedDatabase({ fresh });
 
   logger.section('Done');
-  logger.info('Sign in with:  ana@aquapure.ph  /  password123');
+  logger.info('Sign in with:  RonalynGapasin21  /  rRonalyn12345');
   logger.info(
     `Database:     ${isMemoryDb() ? 'in-memory (discarded on shutdown)' : mongoose.connection.name}`,
   );

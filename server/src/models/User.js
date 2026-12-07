@@ -17,7 +17,6 @@ const userSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
-      match: [/^\S+@\S+\.\S+$/, 'Invalid email address'],
     },
     password: { type: String, required: true, minlength: 6, select: false },
     role: { type: String, enum: [...EMPLOYEE_ROLES, 'manager'], default: 'clerk' },

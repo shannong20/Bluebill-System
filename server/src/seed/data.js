@@ -6,15 +6,9 @@
 module.exports = {
   users: [
     {
-      name: 'Ana Cruz',
-      email: 'ana@aquapure.ph',
-      password: 'password123',
-      role: 'operator',
-    },
-    {
-      name: 'Liza Mendoza',
-      email: 'liza@aquapure.ph',
-      password: 'password123',
+      name: 'Ronalyn Gapasin',
+      email: 'RonalynGapasin21',
+      password: 'rRonalyn12345',
       role: 'admin',
     },
   ],

@@ -31,17 +31,13 @@ function listen(app, port) {
   });
 }
 
+const app = createApp();
+
 /** Boots the HTTP server. Called by `npm start` / `npm run dev`. */
 async function start() {
-  await connectDB();
+  const { ensureConnection } = require('./config/db');
+  await ensureConnection();
 
-  // A fresh clone (or a fresh in-memory database) should show the design's
-  // data without any manual step.
-  if (env.autoSeed && !env.isProduction) {
-    await seedIfEmpty();
-  }
-
-  const app = createApp();
   const server = await listen(app, env.port);
   logger.section('AquaPure API');
   logger.info(`Environment   : ${env.nodeEnv}`);
@@ -84,4 +80,8 @@ if (require.main === module) {
   });
 }
 
-module.exports = { start };
+// Export the Express app as default export for Vercel / serverless runtime
+module.exports = app;
+module.exports.app = app;
+module.exports.start = start;
+module.exports.createApp = createApp;
