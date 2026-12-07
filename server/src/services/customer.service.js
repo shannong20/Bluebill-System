@@ -23,10 +23,14 @@ async function markOrdersPaid(customer) {
 
 function buildFilter({ type, search, isActive } = {}) {
   const filter = {};
-  if (type) filter.type = type;
-  if (isActive !== undefined) filter.isActive = isActive;
-  if (search) {
-    const rx = new RegExp(escapeRegex(search), 'i');
+  if (typeof type === 'string' && type.trim()) filter.type = type.trim();
+  if (typeof isActive === 'boolean') {
+    filter.isActive = isActive;
+  } else if (isActive === 'true' || isActive === 'false') {
+    filter.isActive = isActive === 'true';
+  }
+  if (typeof search === 'string' && search.trim()) {
+    const rx = new RegExp(escapeRegex(search.trim()), 'i');
     filter.$or = [{ name: rx }, { phone: rx }, { address: rx }];
   }
   return filter;
