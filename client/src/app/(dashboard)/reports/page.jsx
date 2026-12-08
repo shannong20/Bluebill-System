@@ -210,7 +210,7 @@ function ShiftXRead() {
             flush
           >
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--cards">
                 <thead>
                   <tr>
                     <th>Employee</th>
@@ -231,19 +231,19 @@ function ShiftXRead() {
                   ) : (
                     perEmployee.map((e) => (
                       <tr key={e.id}>
-                        <td>
+                        <td data-label="Employee">
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                             <Avatar name={e.name} size="sm" />
                             <span className="table__name">{e.name}</span>
                           </div>
                         </td>
-                        <td className="num">{num(Math.round(e.units))}</td>
-                        <td className="num">{peso(e.revenue, 0)}</td>
-                        <td className="num" style={{ color: 'var(--success)', fontWeight: 700 }}>
+                        <td data-label="Units" className="num">{num(Math.round(e.units))}</td>
+                        <td data-label="Revenue" className="num">{peso(e.revenue, 0)}</td>
+                        <td data-label="Commission" className="num" style={{ color: 'var(--success)', fontWeight: 700 }}>
                           {peso(e.commission)}
                         </td>
-                        <td style={{ minWidth: 160 }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                        <td data-label="Quota Progress" className="cell-progress">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 9, width: '100%' }}>
                             <div style={{ flex: 1 }}>
                               <Progress value={e.progress} tone={quotaTone(e.status)} />
                             </div>
@@ -255,17 +255,17 @@ function ShiftXRead() {
                             </span>
                           </div>
                         </td>
-                        <td>
+                        <td data-label="Status">
                           <Chip tone={quotaTone(e.status)}>{e.status}</Chip>
                         </td>
                       </tr>
                     ))
                   )}
-                  <tr style={{ background: 'var(--surface-2)', fontWeight: 800 }}>
-                    <td>Totals</td>
-                    <td className="num">{num(totals.units)}</td>
-                    <td className="num">{peso(totals.revenue, 0)}</td>
-                    <td className="num" style={{ color: 'var(--success)' }}>
+                  <tr className="row--total" style={{ background: 'var(--surface-2)', fontWeight: 800 }}>
+                    <td data-label="Summary">Totals</td>
+                    <td data-label="Units" className="num">{num(totals.units)}</td>
+                    <td data-label="Revenue" className="num">{peso(totals.revenue, 0)}</td>
+                    <td data-label="Commission" className="num" style={{ color: 'var(--success)' }}>
                       {peso(totals.commission)}
                     </td>
                     <td colSpan={2} />

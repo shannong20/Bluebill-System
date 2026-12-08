@@ -65,7 +65,7 @@ function TransactionsLedger({ ledgers }) {
         <State title="No transactions" message="Orders placed on this day appear here." />
       ) : (
         <div className="table-wrap">
-          <table className="table">
+          <table className="table table--cards">
             <thead>
               <tr>
                 <th>Time</th>
@@ -81,36 +81,36 @@ function TransactionsLedger({ ledgers }) {
             <tbody>
               {rows.map((r) => (
                 <tr key={r.orderId}>
-                  <td style={{ fontWeight: 700 }}>{time(r.time)}</td>
-                  <td>
+                  <td data-label="Time" style={{ fontWeight: 700 }}>{time(r.time)}</td>
+                  <td data-label="Order ID">
                     <span style={CODE_CHIP}>{r.orderId}</span>
                   </td>
-                  <td>{r.customerName}</td>
-                  <td>{customerTypeLabel(r.orderType)}</td>
-                  <td>
+                  <td data-label="Customer Name">{r.customerName}</td>
+                  <td data-label="Order Type">{customerTypeLabel(r.orderType)}</td>
+                  <td data-label="Items / Gallons">
                     {r.items || '—'}
                     {r.gallons > 0 && <span className="table__muted"> · {num(r.gallons)} gal</span>}
                   </td>
-                  <td>{r.paymentLabel}</td>
-                  <td>
+                  <td data-label="Payment Method">{r.paymentLabel}</td>
+                  <td data-label="Status">
                     <span className={`chip chip--${STATUS_TONE[r.statusLabel] || 'neutral'}`}>
                       {r.statusLabel}
                     </span>
                   </td>
-                  <td className="num">{peso(r.amount)}</td>
+                  <td data-label="Amount (₱)" className="num">{peso(r.amount)}</td>
                 </tr>
               ))}
-              <tr style={TOTAL_ROW_STYLE}>
-                <td>TOTAL</td>
-                <td>{num(t.orders)} Orders</td>
-                <td>—</td>
-                <td>—</td>
-                <td>{num(t.gallons)} Gallons</td>
-                <td>—</td>
-                <td>
+              <tr className="row--total" style={TOTAL_ROW_STYLE}>
+                <td data-label="Summary">TOTAL</td>
+                <td data-label="Orders">{num(t.orders)} Orders</td>
+                <td data-label="Customer">—</td>
+                <td data-label="Order Type">—</td>
+                <td data-label="Gallons">{num(t.gallons)} Gallons</td>
+                <td data-label="Payment">—</td>
+                <td data-label="Status">
                   {num(t.delivered)} Delivered / {num(t.pending)} Credit
                 </td>
-                <td className="num">{peso(t.revenue)}</td>
+                <td data-label="Total Revenue" className="num">{peso(t.revenue)}</td>
               </tr>
             </tbody>
           </table>
@@ -137,7 +137,7 @@ function MovementLedger({ ledgers }) {
       flush
     >
       <div className="table-wrap">
-        <table className="table">
+        <table className="table table--cards">
           <thead>
             <tr>
               <th>Container Type</th>
@@ -162,29 +162,30 @@ function MovementLedger({ ledgers }) {
             ) : (
               rows.map((r) => (
                 <tr key={r.size}>
-                  <td style={{ fontWeight: 700 }}>{r.size}</td>
-                  <td className="num">{num(r.starting)}</td>
-                  <td className="num">{num(r.refilled)}</td>
-                  <td className="num">{num(r.sentOut)}</td>
-                  <td className="num">{num(r.returned)}</td>
+                  <td data-label="Container Type" style={{ fontWeight: 700 }}>{r.size}</td>
+                  <td data-label="Starting Stock" className="num">{num(r.starting)}</td>
+                  <td data-label="Refilled" className="num">{num(r.refilled)}</td>
+                  <td data-label="Sent Out" className="num">{num(r.sentOut)}</td>
+                  <td data-label="Empty Returned" className="num">{num(r.returned)}</td>
                   <td
+                    data-label="Damaged / Lost"
                     className="num"
                     style={r.damaged > 0 ? { color: 'var(--danger)', fontWeight: 700 } : undefined}
                   >
                     {num(r.damaged)}
                   </td>
-                  <td className="num">{num(r.ending)}</td>
+                  <td data-label="Ending Stock" className="num">{num(r.ending)}</td>
                 </tr>
               ))
             )}
-            <tr style={TOTAL_ROW_STYLE}>
-              <td>TOTAL</td>
-              <td className="num">{num(t.starting)}</td>
-              <td className="num">{num(t.refilled)}</td>
-              <td className="num">{num(t.sentOut)}</td>
-              <td className="num">{num(t.returned)}</td>
-              <td className="num">{num(t.damaged)}</td>
-              <td className="num">{num(t.ending)}</td>
+            <tr className="row--total" style={TOTAL_ROW_STYLE}>
+              <td data-label="Summary">TOTAL</td>
+              <td data-label="Starting Stock" className="num">{num(t.starting)}</td>
+              <td data-label="Refilled" className="num">{num(t.refilled)}</td>
+              <td data-label="Sent Out" className="num">{num(t.sentOut)}</td>
+              <td data-label="Empty Returned" className="num">{num(t.returned)}</td>
+              <td data-label="Damaged / Lost" className="num">{num(t.damaged)}</td>
+              <td data-label="Ending Stock" className="num">{num(t.ending)}</td>
             </tr>
           </tbody>
         </table>
@@ -215,7 +216,7 @@ function WeeklyLedger({ rows }) {
       flush
     >
       <div className="table-wrap">
-        <table className="table">
+        <table className="table table--cards">
           <thead>
             <tr>
               <th>Date</th>
@@ -231,29 +232,29 @@ function WeeklyLedger({ rows }) {
           <tbody>
             {rows.map((r) => (
               <tr key={r.date}>
-                <td style={{ fontWeight: 700 }}>{shortDate(r.date)}</td>
-                <td>{r.day}</td>
-                <td className="num">{num(r.counterOrders)}</td>
-                <td className="num">{num(r.deliveryOrders)}</td>
-                <td className="num">{num(r.gallonsSold)}</td>
-                <td className="num">{peso(r.revenue)}</td>
-                <td className="num" style={r.receivables > 0 ? { color: 'var(--warning, #b45309)' } : undefined}>
+                <td data-label="Date" style={{ fontWeight: 700 }}>{shortDate(r.date)}</td>
+                <td data-label="Day">{r.day}</td>
+                <td data-label="Counter Orders" className="num">{num(r.counterOrders)}</td>
+                <td data-label="Delivery Orders" className="num">{num(r.deliveryOrders)}</td>
+                <td data-label="Gallons Sold" className="num">{num(r.gallonsSold)}</td>
+                <td data-label="Revenue (₱)" className="num">{peso(r.revenue)}</td>
+                <td data-label="Receivables (₱)" className="num" style={r.receivables > 0 ? { color: 'var(--warning, #b45309)' } : undefined}>
                   {peso(r.receivables)}
                 </td>
-                <td className="num" style={r.unreturned > 0 ? { color: 'var(--danger)', fontWeight: 700 } : undefined}>
+                <td data-label="Unreturned" className="num" style={r.unreturned > 0 ? { color: 'var(--danger)', fontWeight: 700 } : undefined}>
                   {num(r.unreturned)}
                 </td>
               </tr>
             ))}
-            <tr style={TOTAL_ROW_STYLE}>
-              <td>TOTAL</td>
-              <td>{rows.length} Days</td>
-              <td className="num">{num(t.counterOrders)}</td>
-              <td className="num">{num(t.deliveryOrders)}</td>
-              <td className="num">{num(t.gallonsSold)}</td>
-              <td className="num">{peso(t.revenue)}</td>
-              <td className="num">{peso(t.receivables)}</td>
-              <td className="num">{num(t.unreturned)}</td>
+            <tr className="row--total" style={TOTAL_ROW_STYLE}>
+              <td data-label="Summary">TOTAL</td>
+              <td data-label="Period">{rows.length} Days</td>
+              <td data-label="Counter Orders" className="num">{num(t.counterOrders)}</td>
+              <td data-label="Delivery Orders" className="num">{num(t.deliveryOrders)}</td>
+              <td data-label="Gallons Sold" className="num">{num(t.gallonsSold)}</td>
+              <td data-label="Revenue (₱)" className="num">{peso(t.revenue)}</td>
+              <td data-label="Receivables (₱)" className="num">{peso(t.receivables)}</td>
+              <td data-label="Unreturned" className="num">{num(t.unreturned)}</td>
             </tr>
           </tbody>
         </table>
@@ -289,7 +290,7 @@ function MonthlyLedger({ rows }) {
       flush
     >
       <div className="table-wrap">
-        <table className="table">
+        <table className="table table--cards">
           <thead>
             <tr>
               <th>Week</th>
@@ -303,21 +304,21 @@ function MonthlyLedger({ rows }) {
           <tbody>
             {rows.map((r) => (
               <tr key={r.week}>
-                <td style={{ fontWeight: 700 }}>{r.week}</td>
-                <td>{r.range}</td>
-                <td className="num">{num(r.orders)}</td>
-                <td className="num">{num(r.gallonsSold)}</td>
-                <td>{r.topSeller}</td>
-                <td className="num">{peso(r.revenue)}</td>
+                <td data-label="Week" style={{ fontWeight: 700 }}>{r.week}</td>
+                <td data-label="Date Range">{r.range}</td>
+                <td data-label="Total Orders" className="num">{num(r.orders)}</td>
+                <td data-label="Refilled Gallons" className="num">{num(r.gallonsSold)}</td>
+                <td data-label="Top Seller">{r.topSeller}</td>
+                <td data-label="Gross Revenue (₱)" className="num">{peso(r.revenue)}</td>
               </tr>
             ))}
-            <tr style={TOTAL_ROW_STYLE}>
-              <td>TOTAL</td>
-              <td>Full Month</td>
-              <td className="num">{num(t.orders)}</td>
-              <td className="num">{num(t.gallonsSold)}</td>
-              <td>{topOfMonth ? topOfMonth.size : '—'}</td>
-              <td className="num">{peso(t.revenue)}</td>
+            <tr className="row--total" style={TOTAL_ROW_STYLE}>
+              <td data-label="Summary">TOTAL</td>
+              <td data-label="Period">Full Month</td>
+              <td data-label="Total Orders" className="num">{num(t.orders)}</td>
+              <td data-label="Refilled Gallons" className="num">{num(t.gallonsSold)}</td>
+              <td data-label="Top Seller">{topOfMonth ? topOfMonth.size : '—'}</td>
+              <td data-label="Gross Revenue (₱)" className="num">{peso(t.revenue)}</td>
             </tr>
           </tbody>
         </table>
@@ -347,7 +348,7 @@ function YearlyLedger({ rows }) {
       flush
     >
       <div className="table-wrap">
-        <table className="table">
+        <table className="table table--cards">
           <thead>
             <tr>
               <th>Month</th>
@@ -361,26 +362,27 @@ function YearlyLedger({ rows }) {
           <tbody>
             {rows.map((r) => (
               <tr key={r.month}>
-                <td style={{ fontWeight: 700 }}>{r.month}</td>
-                <td className="num">{num(r.orders)}</td>
-                <td className="num">{num(r.gallonsSold)}</td>
-                <td className="num">{num(r.newContainers)}</td>
+                <td data-label="Month" style={{ fontWeight: 700 }}>{r.month}</td>
+                <td data-label="Total Orders" className="num">{num(r.orders)}</td>
+                <td data-label="Gallons Sold" className="num">{num(r.gallonsSold)}</td>
+                <td data-label="New Gallons" className="num">{num(r.newContainers)}</td>
                 <td
+                  data-label="Lost / Damaged"
                   className="num"
                   style={r.damaged > 0 ? { color: 'var(--danger)', fontWeight: 700 } : undefined}
                 >
                   {num(r.damaged)}
                 </td>
-                <td className="num">{peso(r.revenue)}</td>
+                <td data-label="Gross Sales (₱)" className="num">{peso(r.revenue)}</td>
               </tr>
             ))}
-            <tr style={TOTAL_ROW_STYLE}>
-              <td>ANNUAL TOTAL</td>
-              <td className="num">{num(t.orders)}</td>
-              <td className="num">{num(t.gallonsSold)}</td>
-              <td className="num">{num(t.newContainers)} Units</td>
-              <td className="num">{num(t.damaged)} Units</td>
-              <td className="num">{peso(t.revenue)}</td>
+            <tr className="row--total" style={TOTAL_ROW_STYLE}>
+              <td data-label="Summary">ANNUAL TOTAL</td>
+              <td data-label="Total Orders" className="num">{num(t.orders)}</td>
+              <td data-label="Gallons Sold" className="num">{num(t.gallonsSold)}</td>
+              <td data-label="New Gallons" className="num">{num(t.newContainers)} Units</td>
+              <td data-label="Lost / Damaged" className="num">{num(t.damaged)} Units</td>
+              <td data-label="Gross Sales (₱)" className="num">{peso(t.revenue)}</td>
             </tr>
           </tbody>
         </table>

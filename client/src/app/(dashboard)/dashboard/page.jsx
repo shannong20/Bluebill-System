@@ -279,7 +279,7 @@ export default function DashboardPage() {
         flush
       >
         <div className="table-wrap">
-          <table className="table">
+          <table className="table table--cards">
             <thead>
               <tr>
                 <th>Order ID</th>
@@ -301,17 +301,17 @@ export default function DashboardPage() {
               ) : (
                 recentOrders.map((o) => (
                   <tr key={o.id}>
-                    <td style={{ color: 'var(--action)', fontWeight: 700 }}>{o.orderId}</td>
-                    <td>{o.customerName}</td>
-                    <td className="table__muted">{o.items}</td>
-                    <td className="num" style={{ fontWeight: 700 }}>{peso(o.total, 0)}</td>
-                    <td>
+                    <td data-label="Order ID" style={{ color: 'var(--action)', fontWeight: 700 }}>{o.orderId}</td>
+                    <td data-label="Customer">{o.customerName}</td>
+                    <td data-label="Items" className="table__muted">{o.items}</td>
+                    <td data-label="Total" className="num" style={{ fontWeight: 700 }}>{peso(o.total, 0)}</td>
+                    <td data-label="Method">
                       <Chip tone={o.paymentMethod === 'cash' ? 'neutral' : 'info'}>
                         {paymentLabel(o.paymentMethod)}
                       </Chip>
                     </td>
-                    <td className="table__muted">{o.staffName || '—'}</td>
-                    <td className="num table__muted">{time(o.createdAt)}</td>
+                    <td data-label="Staff" className="table__muted">{o.staffName || '—'}</td>
+                    <td data-label="Time" className="num table__muted">{time(o.createdAt)}</td>
                   </tr>
                 ))
               )}

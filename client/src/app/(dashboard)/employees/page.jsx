@@ -166,7 +166,7 @@ export default function EmployeesPage() {
         flush
       >
         <div className="table-wrap">
-          <table className="table">
+          <table className="table table--cards">
             <thead>
               <tr>
                 <th>Employee</th>
@@ -198,21 +198,21 @@ export default function EmployeesPage() {
               ) : (
                 active.map((e) => (
                   <tr key={e._id}>
-                    <td>
+                    <td data-label="Employee">
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                         <Avatar name={e.name} size="sm" />
                         <span className="table__name">{e.name}</span>
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Role">
                       <Chip tone="neutral">{roleLabel(e.role)}</Chip>
                     </td>
-                    <td className="num">{num(e.quotaTarget)} gal</td>
-                    <td className="num" style={{ fontWeight: 700 }}>
+                    <td data-label="Target" className="num">{num(e.quotaTarget)} gal</td>
+                    <td data-label="Achieved" className="num" style={{ fontWeight: 700 }}>
                       {num(Math.round(e.achieved))} gal
                     </td>
-                    <td style={{ minWidth: 150 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                    <td data-label="Progress" className="cell-progress">
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 9, width: '100%' }}>
                         <div style={{ flex: 1 }}>
                           <Progress value={e.progress} tone={quotaTone(e.performanceStatus)} />
                         </div>
@@ -221,14 +221,14 @@ export default function EmployeesPage() {
                         </span>
                       </div>
                     </td>
-                    <td className="num">{peso(e.revenue, 0)}</td>
-                    <td className="num" style={{ color: 'var(--success)', fontWeight: 700 }}>
+                    <td data-label="Revenue" className="num">{peso(e.revenue, 0)}</td>
+                    <td data-label="Commission" className="num" style={{ color: 'var(--success)', fontWeight: 700 }}>
                       {peso(e.commission)}
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <Chip tone={quotaTone(e.performanceStatus)}>{e.performanceStatus}</Chip>
                     </td>
-                    <td className="actions">
+                    <td data-label="Actions" className="actions">
                       <div className="actions__row">
                         <Button
                           variant="ghost"
@@ -270,7 +270,7 @@ export default function EmployeesPage() {
       >
         {showArchived ? (
           <div className="table-wrap">
-            <table className="table">
+            <table className="table table--cards">
               <thead>
                 <tr>
                   <th>Employee</th>
@@ -293,7 +293,7 @@ export default function EmployeesPage() {
                 ) : (
                   archivedList.map((e) => (
                     <tr key={e._id}>
-                      <td>
+                      <td data-label="Employee">
                         <div className="cell-user">
                           <Avatar name={e.name} size="sm" />
                           <div>
@@ -302,16 +302,16 @@ export default function EmployeesPage() {
                           </div>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Role">
                         <Chip>{roleLabel(e.role)}</Chip>
                       </td>
-                      <td>
+                      <td data-label="Status">
                         <Chip tone="muted">{String(e.status).replace('_', ' ')}</Chip>
                       </td>
-                      <td>
+                      <td data-label="Archived">
                         {e.archivedAt ? new Date(e.archivedAt).toLocaleDateString('en-CA') : '—'}
                       </td>
-                      <td className="actions">
+                      <td data-label="Actions" className="actions">
                         <div className="actions__row">
                           <Button variant="ghost" size="sm" onClick={() => restoreEmployee(e)}>
                             <IconUndo size={13} /> Restore

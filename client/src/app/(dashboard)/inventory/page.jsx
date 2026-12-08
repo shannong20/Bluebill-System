@@ -133,7 +133,7 @@ export default function InventoryPage() {
         actions={
           <>
             <input
-              className="input"
+              className="input inventory-search"
               style={{ width: 185, padding: '7px 11px' }}
               placeholder="Search items…"
               value={search}
@@ -192,7 +192,7 @@ export default function InventoryPage() {
           )
         ) : (
           <div className="table-wrap">
-            <table className="table table--actions-spread">
+            <table className="table table--actions-spread table--cards">
               <thead>
                 <tr>
                   <th>Item Name</th>
@@ -208,9 +208,10 @@ export default function InventoryPage() {
               <tbody>
                 {items.map((item) => (
                   <tr key={item._id} className={item.isArchived ? 'row--archived' : undefined}>
-                    <td className="table__name">{item.name}</td>
-                    <td className="table__muted">{item.category}</td>
+                    <td data-label="Item Name" className="table__name">{item.name}</td>
+                    <td data-label="Category" className="table__muted">{item.category}</td>
                     <td
+                      data-label="Stock Level"
                       className="num"
                       style={{
                         fontWeight: 700,
@@ -225,16 +226,16 @@ export default function InventoryPage() {
                       {num(item.stockLevel)}
                       <span className="table__muted"> {item.unit}</span>
                     </td>
-                    <td className="num table__muted">{num(item.reorderPoint)}</td>
-                    <td className="num">{peso(item.unitPrice, 2)}</td>
-                    <td>
+                    <td data-label="Reorder Pt." className="num table__muted">{num(item.reorderPoint)}</td>
+                    <td data-label="Unit Price" className="num">{peso(item.unitPrice, 2)}</td>
+                    <td data-label="Status">
                       {item.isArchived ? (
                         <Chip tone="neutral">Archived</Chip>
                       ) : (
                         <Chip tone={stockTone(item.status)}>{item.status}</Chip>
                       )}
                     </td>
-                    <td>
+                    <td data-label="Point of Sale">
                       {item.isSellable ? (
                         <div>
                           <Chip tone="info">On POS</Chip>
@@ -246,7 +247,7 @@ export default function InventoryPage() {
                         <span className="table__muted">Not sold</span>
                       )}
                     </td>
-                    <td className="actions">
+                    <td data-label="Action" className="actions">
                       <div className="actions__row">
                         {item.isArchived ? (
                           <>

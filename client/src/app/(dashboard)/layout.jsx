@@ -24,6 +24,29 @@ export default function DashboardLayout({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem('aquapure_sidebar_collapsed') === '1') {
+        setCollapsed(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('aquapure_sidebar_collapsed', next ? '1' : '0');
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (!loading && !isAuthenticated) {
@@ -46,8 +69,17 @@ export default function DashboardLayout({ children }) {
   }
 
   return (
-    <div className={`shell ${pathname === '/point-of-sale' ? 'shell--pos' : ''}`}>
-      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
+    <div
+      className={`shell ${pathname === '/point-of-sale' ? 'shell--pos' : ''} ${
+        collapsed ? 'shell--collapsed' : ''
+      }`}
+    >
+      <Sidebar
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        collapsed={collapsed}
+        onToggleCollapse={toggleCollapsed}
+      />
       <div className="main">
         <Topbar
           title={TITLES[pathname] || 'BlueBill'}

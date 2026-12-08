@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/providers/AuthProvider';
 import { useFetch } from '@/hooks/useFetch';
@@ -11,6 +10,7 @@ import {
   IconClipboard,
   IconDroplet,
   IconHome,
+  IconLogout,
   IconReport,
   IconUsers,
 } from '@/components/ui/Icons';
@@ -23,13 +23,10 @@ const NAV = [
   { key: 'reports', href: '/reports', label: 'Reports', Icon: IconReport },
 ];
 
-export default function Sidebar({ open, onClose }) {
+export default function Sidebar({ open, onClose, collapsed = false, onToggleCollapse }) {
   const pathname = usePathname();
   const router = useRouter();
   const { logout } = useAuth();
-
-  // Alert count for the nav badge (low stock + unreturned containers).
-  const { data: notif } = useFetch(() => dashboardApi.notifications(), []);
 
   const activeKey =
     NAV.find((n) => pathname === n.href || pathname.startsWith(`${n.href}/`))?.key ?? 'dashboard';
@@ -39,21 +36,33 @@ export default function Sidebar({ open, onClose }) {
     router.push('/login');
   };
 
+  const handleCollapseClick = () => {
+    if (open) {
+      onClose?.();
+    } else {
+      onToggleCollapse?.();
+    }
+  };
+
   return (
     <>
       {open && <div className="scrim" onClick={onClose} aria-hidden="true" />}
-      <aside className={`sidebar ${open ? 'sidebar--open' : ''}`}>
+      <aside
+        className={`sidebar ${open ? 'sidebar--open' : ''} ${
+          collapsed ? 'sidebar--collapsed' : ''
+        }`}
+      >
         <div className="sidebar__brand">
           <div className="sidebar__logo">
             <IconDroplet size={22} style={{ color: '#fff' }} />
           </div>
-          <div>
+          <div className="sidebar__brand-text">
             <div className="sidebar__name">Bluebill</div>
             <div className="sidebar__tag">Refilling Station</div>
           </div>
         </div>
 
-        <nav className="sidebar__nav">
+        <nav className="sidebar__nav" aria-label="Main navigation">
           <div className="sidebar__section">Operations</div>
           {NAV.map(({ key, href, label, Icon }) => (
             <button
@@ -64,40 +73,38 @@ export default function Sidebar({ open, onClose }) {
                 onClose?.();
               }}
               className={`navlink ${activeKey === key ? 'navlink--active' : ''}`}
-              style={{ border: 0, width: '100%', cursor: 'pointer' }}
+              title={collapsed ? label : undefined}
+              aria-label={label}
             >
               <Icon size={19} />
-              {label}
-              {key === 'inventory' && notif?.stock > 0 && (
-                <span className="navlink__badge">{notif.stock}</span>
-              )}
+              <span className="navlink__label">{label}</span>
             </button>
           ))}
         </nav>
 
         <ShiftCard />
 
-        <button type="button" className="sidebar__collapse" onClick={onClose}>
+        <button
+          type="button"
+          className="sidebar__collapse"
+          onClick={handleCollapseClick}
+          aria-expanded={!collapsed}
+          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        >
           <IconChevronLeft size={15} />
-          Collapse
+          <span className="sidebar__action-label">
+            {collapsed ? 'Expand' : 'Collapse'}
+          </span>
         </button>
         <button
           type="button"
+          className="sidebar__signout"
           onClick={handleLogout}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 6,
-            padding: '0 16px 16px',
-            color: 'var(--nav-text)',
-            fontSize: 12.5,
-            background: 'none',
-            border: 0,
-            cursor: 'pointer',
-            textAlign: 'left',
-          }}
+          title={collapsed ? 'Sign out' : undefined}
+          aria-label="Sign out"
         >
-          Sign out
+          <IconLogout size={15} />
+          <span className="sidebar__action-label">Sign out</span>
         </button>
       </aside>
     </>
