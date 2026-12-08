@@ -95,7 +95,7 @@ orderSchema.pre('validate', function normalizeTotals(next) {
 });
 
 orderSchema.index({ createdAt: -1 });
-orderSchema.index({ 'staff._id': 1, createdAt: -1 });
+orderSchema.index({ staff: 1, createdAt: -1 });
 orderSchema.index({ paymentMethod: 1, createdAt: -1 });
 
 module.exports = mongoose.model('Order', orderSchema);

@@ -1,4 +1,4 @@
-﻿const Employee = require('../models/Employee');
+const Employee = require('../models/Employee');
 const Order = require('../models/Order');
 const ApiError = require('../utils/ApiError');
 const { EMPLOYEE_STATUS, ORDER_STATE, quotaStatus } = require('../config/constants');
@@ -165,12 +165,12 @@ async function revenueByEmployee(date = startOfDay()) {
       $match: {
         status: ORDER_STATE.COMPLETED,
         createdAt: { $gte: day, $lt: new Date(day.getTime() + 24 * 60 * 60 * 1000) },
-        'staff._id': { $ne: null },
+        $or: [{ staff: { $ne: null } }, { rider: { $ne: null } }],
       },
     },
     {
       $group: {
-        _id: '$staff._id',
+        _id: { $ifNull: ['$staff', '$rider'] },
         revenue: { $sum: '$total' },
         orders: { $sum: 1 },
         units: {

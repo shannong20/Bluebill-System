@@ -24,7 +24,7 @@ function buildFilter({ status, paymentMethod, customerType, staff, search, from,
   if (status) filter.status = status;
   if (paymentMethod) filter.paymentMethod = paymentMethod;
   if (customerType) filter.customerType = customerType;
-  if (staff) filter['staff._id'] = staff;
+  if (staff) filter.staff = staff;
   if (from || to) {
     filter.createdAt = {};
     if (from) filter.createdAt.$gte = from;
